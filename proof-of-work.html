@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proof of Work | Aminul Hasan (@am_crypt)</title>
+  <style>
+    :root {
+      --bg-primary: #070b0a;
+      --bg-secondary: #0c1210;
+      --bg-card: #101715;
+      --bg-card-hover: #141e1b;
+      --bg-elevated: #0a0f0d;
+      --border: #1e2b27;
+      --border-hover: #2d423b;
+      --border-emerald: rgba(16, 185, 129, 0.35);
+      --text-primary: #f1f5f3;
+      --text-secondary: #98a8a2;
+      --text-muted: #62736d;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-pill: rgba(16, 185, 129, 0.08);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--emerald-bright);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sticky Top Nav matching main portfolio */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 10, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .brand-handle {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--emerald-bright);
+      background: var(--emerald-soft);
+      border: 1px solid var(--border-emerald);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .btn-telegram {
+      background: var(--emerald);
+      color: #04130d !important;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-telegram:hover {
+      background: var(--emerald-bright);
+      text-decoration: none !important;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary) !important;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--emerald);
+      background: var(--bg-card-hover);
+      text-decoration: none !important;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    /* Eyebrow & Terminal Labels matching main portfolio */
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--emerald-bright);
+      background: var(--emerald-pill);
+      border: 1px solid var(--border-emerald);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    .eyebrow-pill .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 1rem 0 2.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 span {
+      color: var(--emerald-bright);
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 760px;
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Metrics Row matching main portfolio cards */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .filter-btn {
+      font-family: var(--mono);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-bright);
+    }
+
+    /* Project Sections */
+    .project-section {
+      margin-bottom: 3.75rem;
+      scroll-margin-top: 88px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-wrap h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .role-badge {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.24rem 0.65rem;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid var(--border-emerald);
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 720px;
+    }
+
+    .metrics-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .metric-chip {
+      font-family: var(--mono);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .metric-chip strong {
+      color: var(--emerald-bright);
+    }
+
+    /* Evidence Cards Grid */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .evidence-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .evidence-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-emerald);
+      background: var(--bg-card-hover);
+    }
+
+    .screenshot-frame {
+      position: relative;
+      background: #050807;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .screenshot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.3s ease;
+    }
+
+    .evidence-card:hover .screenshot-frame img {
+      transform: scale(1.02);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-family: var(--mono);
+      background: rgba(7, 11, 10, 0.88);
+      color: var(--emerald-bright);
+      border: 1px solid var(--border-emerald);
+      font-size: 0.72rem;
+      padding: 0.22rem 0.58rem;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-kicker {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-bright);
+      margin-bottom: 0.45rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .card-body p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 0.85rem;
+      flex-grow: 1;
+    }
+
+    .card-body code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--emerald-bright);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .card-footer-link {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--emerald-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+    }
+
+    /* Bottom CTA Card matching main portfolio */
+    .cta-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 1.75rem;
+      text-align: center;
+      margin-top: 3.5rem;
+    }
+
+    .cta-card h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .cta-card p {
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 1.5rem;
+      font-size: 0.94rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-socials {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 7, 6, 0.94);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 92vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 10px;
+      border: 1px solid var(--border-emerald);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .lightbox-caption {
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-bright);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+      .screenshot-frame {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Aminul Hasan</span>
+        <span class="brand-handle">@am_crypt</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#pay-protocol">Pay Protocol</a>
+        <a href="#beacon-global">Beacon Global</a>
+        <a href="#birdman-club">BirdManClub</a>
+        <a href="#linkedin-playbooks">LinkedIn Playbooks</a>
+        <a href="index.html" class="btn-outline">&larr; Portfolio</a>
+        <a href="https://t.me/Am_Crypt" target="_blank" rel="noopener" class="btn-telegram">Message on Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="eyebrow-pill">
+        <span class="pulse"></span>
+        <span>VERIFIED OPERATIONAL LOGS &bull; FOUNDER RECEIPTS</span>
+      </div>
+      <h1>Proof of Work &amp; <span>Live Server Receipts</span></h1>
+      <p>
+        Unedited logs from Discord servers, Telegram groups, and direct founder threads documenting daily moderation, Zealy/QuestN campaign operations, anti-bot mint protection, privacy-first winner audits, and technical user walkthroughs.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-value">35</div>
+          <div class="stat-label">Verified Operational &amp; Strategy Receipts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">216K+</div>
+          <div class="stat-label">Combined Community Reach</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0</div>
+          <div class="stat-label">Phishing or Data-Leak Incidents</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Core Web3 Ecosystems Documented</div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Receipts (35)</button>
+        <button class="filter-btn" data-filter="pay-protocol">Pay Protocol (23)</button>
+        <button class="filter-btn" data-filter="beacon-global">Beacon Global (6)</button>
+        <button class="filter-btn" data-filter="birdman-club">BirdManClub (2)</button>
+        <button class="filter-btn" data-filter="linkedin-playbooks">LinkedIn Playbooks (4)</button>
+      </div>
+    </section>
+
+    <!-- PAY PROTOCOL SECTION -->
+    <section id="pay-protocol" class="project-section" data-category="pay-protocol">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-kicker">// 01 &bull; WALLET-AS-A-SERVICE &amp; CRYPTO PAYMENTS</span>
+          <h2>Pay Protocol <span class="role-badge">Community Manager &amp; Senior Mod</span></h2>
+          <p class="section-subtitle">
+            Managed daily Discord and Telegram operations across 12.2K+ Discord and 14.5K+ Telegram members, Zealy &amp; QuestN campaign architecture, privacy-safe winner audits, BEVM bridge guides, and YouTube product walkthroughs with direct founder sign-off.
+          </p>
+        </div>
+        <div class="metrics-strip">
+          <div class="metric-chip"><strong>12.2K+</strong> Discord Members</div>
+          <div class="metric-chip"><strong>14,500+</strong> TG Members</div>
+          <div class="metric-chip"><strong>1M+</strong> Pay Points Sprints</div>
+        </div>
+      </div>
+
+      <div class="evidence-grid">
+        <!-- Card 1 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-bevm-guide-approval.png" alt="BEVM Voting Guide and 4th Zealy Sprint Founder Approval" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">FOUNDER RECEIPT // CAMPAIGN &amp; GUIDE APPROVAL</span>
+            <h3>BEVM Voting Guide &amp; 4th Zealy Sprint Launch</h3>
+            <p>
+              Authored a step-by-step Medium walkthrough to reduce BEVM Visionary Builders voting friction and gated the 4th Zealy Sprint behind voting verification—approved directly by founder MetaMerlin.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-winner-audit-privacy.png" alt="3rd Zealy Sprint Winner List Audit and Email Redaction" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">OPS LOG // QA AUDIT &amp; DATA PRIVACY</span>
+            <h3>3rd Zealy Sprint Winner Audit &amp; PII Redaction</h3>
+            <p>
+              Reorganized raw Zealy leaderboard exports into structured Google Sheets and stripped participant email addresses prior to public winner announcements to protect user privacy.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-bevm-video-tutorial.png" alt="BEVM BTC Low-Fee Bridge YouTube Walkthrough" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">ONBOARDING // VIDEO WALKTHROUGH</span>
+            <h3>Low-Fee BEVM BTC Bridge Video Tutorial</h3>
+            <p>
+              Produced and published a step-by-step YouTube walkthrough showing users how to acquire BEVM BTC with minimal gas fees and vote in the BVB program, cleared by founder for Discord/TG rollout.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-custody-video.png" alt="Crypto Payments Safety Gap YouTube Video Delivery" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">PRODUCT MESSAGING // YOUTUBE CONTENT</span>
+            <h3>Self-Custody &amp; Payment Safety Explainer Video</h3>
+            <p>
+              Delivered an optimized YouTube video breakdown ("Crypto Payments Have a Safety Gap — Here's the Fix") explaining custody, settlement, and fund management architecture.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-zealy-mod-coordination.png" alt="Zealy Module Protection and Sprint Reward Briefing" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">TEAM OPS // QUEST QA &amp; MOD BRIEFING</span>
+            <h3>Zealy Module Protection &amp; Sprint Briefing</h3>
+            <p>
+              Enforced module-order safeguards during quest reviews with co-mods and distributed clear talking points on the 1,000,000 Pay Points + $200 USDT sprint reward structure.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-agents-thread.png" alt="Pay Protocol Agents Program 8-Part X Thread" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">ECOSYSTEM GROWTH // X THREAD</span>
+            <h3>Pay Protocol Agents Program Launch Thread</h3>
+            <p>
+              Published an 8-part educational X breakdown detailing ambassador onboarding, 1,000 Pay Points welcome bonuses, merchant fee-share incentives, and governance perks.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-admin.png" alt="Pay Protocol Telegram Admin Role" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">VERIFICATION // TELEGRAM ADMIN</span>
+            <h3>Official Admin Role (14,198+ Members)</h3>
+            <p>
+              Verified Admin status inside the official Pay Protocol Telegram group (<code>t.me/pay_protocol</code>) alongside founder MetaMerlin.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-multisig.png" alt="Multi-sig Cold Contract Security Explanation" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">TECHNICAL SUPPORT // SECURITY EDUCATION</span>
+            <h3>Explaining Multi-Sig Cold Contract Security</h3>
+            <p>
+              Breaking down why multi-signature authorization removes single points of failure for cold contract replacements and emergency sweep addresses.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 9 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-onboarding.png" alt="User Invite Code Onboarding Escalation" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">USER ONBOARDING // ACCESS TRIAGE</span>
+            <h3>Invite Code Triage &amp; Growth Escalation</h3>
+            <p>
+              Assisting incoming users requesting invite codes, routing requests directly to Head of Growth (@MetaMerlin), and following up in chat until resolved.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 10 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-questn-zealy.png" alt="QuestN and Zealy Campaign Coordination" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">CAMPAIGN SYNC // QUESTN &amp; ZEALY</span>
+            <h3>QuestN &amp; Zealy Cross-Campaign Sync</h3>
+            <p>
+              Coordinating inside the Pay Protocol MOD Team channel to mirror QuestN reward campaigns onto Zealy and maximize cross-platform participation.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 11 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-discord-ops.png" alt="Discord Server Permissions and Invite Tracker Bug Report" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">SERVER OPS // BOT BUG TRIAGE</span>
+            <h3>Server Permissions &amp; Invite Tracker Bug Report</h3>
+            <p>
+              Securing server management permissions from the founder and flagging MEE6 invite tracker malfunctions with diagnostic screenshots.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 12 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-ecosystem.png" alt="Pay Protocol Ecosystem Visibility on X" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">ECOSYSTEM CONTEXT // INSTITUTIONAL DEFI</span>
+            <h3>Institutional DeFi &amp; Stablecoin Positioning</h3>
+            <p>
+              Pay Protocol official X presence highlighting institutional DeFi speaking engagements alongside Ethereum Foundation ecosystem leaders.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 19 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-zealy-sprint-reward-approval.png" alt="$150 Zealy Sprint and 10-Quiz Questboard Launch" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">FOUNDER RECEIPT // SPRINT LAUNCH &amp; REWARD OPS</span>
+            <h3>$150 Zealy Sprint &amp; 10-Quiz Questboard Launch</h3>
+            <p>
+              Architected the tiered 20-winner + random participant $150 prize pool structure and authored 10 interactive product quizzes on Zealy, earning direct founder sign-off from MetaMerlin before public rollout.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 20 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-bug-bounty-medium-article.png" alt="Pay Protocol Bug Bounty Program Medium Guide" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">TECHNICAL CONTENT // SECURITY COMMS</span>
+            <h3>Pay Protocol Bug Bounty Program Medium Guide</h3>
+            <p>
+              Authored and published the official Bug Bounty Program walkthrough on Medium to onboard white-hat testers and developers, cleared by founder MetaMerlin for community-wide distribution.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 21 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-kpi-founder-commendation.png" alt="Weekly KPI Delivery and Proactive Content Output" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">PERFORMANCE RECEIPT // KPI EXCEEDED</span>
+            <h3>Weekly KPI Delivery &amp; Proactive Content Output</h3>
+            <p>
+              Recognized by founder MetaMerlin for hitting weekly Telegram and Discord moderation KPIs ahead of schedule while shipping additional educational Medium articles to drive ecosystem growth.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 22 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-agent-program-medium-guide.png" alt="Official Agent Program Onboarding Guide" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">AMBASSADOR OPS // MEDIUM LAUNCH</span>
+            <h3>Official Agent Program Onboarding Guide</h3>
+            <p>
+              Drafted the comprehensive Medium handbook ("How to Become an Official Agent of Pay Protocol and Earn Rewards"), reviewed and approved by leadership to streamline global ambassador recruitment.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 23 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-bevm-sprint-go-live.png" alt="4th Zealy Sprint Go-Live and Reward Confirmation" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">CAMPAIGN EXECUTION // LIVE ROLLOUT</span>
+            <h3>4th Zealy Sprint Go-Live &amp; Reward Confirmation</h3>
+            <p>
+              Coordinated synchronous release of the BEVM voting guide on Discord alongside live Zealy quest deployment, confirming reward structures with founder MetaMerlin prior to announcement.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 24 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-bevm-vote-proof-channel.png" alt="Live BEVM Visionary Builders Vote-Proof Pipeline" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">ON-CHAIN VERIFICATION // COMMUNITY PARTICIPATION</span>
+            <h3>Live BEVM Visionary Builders Vote-Proof Pipeline</h3>
+            <p>
+              Managed the dedicated <code>#vote-proof</code> Discord verification channel where community members submitted on-chain BEVM voting screenshots to unlock MEE6 XP and Zealy sprint eligibility.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 25 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-simultaneous-giveaway-proposal.png" alt="Multi-Platform Simultaneous Giveaway Proposal" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">GROWTH STRATEGY // CROSS-PLATFORM SOP</span>
+            <h3>Multi-Platform Simultaneous Giveaway Proposal</h3>
+            <p>
+              Designed a structured Google Docs growth proposal to synchronize invite quests and giveaways across Discord, X, Instagram, and YouTube via Zealy dynamic tasks.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 26 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-zealy-plagiarism-audit.png" alt="Zealy Meme Contest Plagiarism Detection and Escalation" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">QUEST QA // ANTI-CHEAT ENFORCEMENT</span>
+            <h3>Zealy Meme Contest Plagiarism Detection &amp; Escalation</h3>
+            <p>
+              Audited user quest submissions for stolen artwork, rejected plagiarized entries with clear feedback, and documented repeat-offender ban thresholds for the moderation team.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 27 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-bot-security-hardening-guide.png" alt="Telegram Bot Least-Privilege Permission Architecture" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">SECURITY OPS // ANTI-COMPROMISE SOP</span>
+            <h3>Telegram Bot Least-Privilege Permission Architecture</h3>
+            <p>
+              Provided step-by-step security guidance to Pay Protocol team member Ashley F on restricting bot admin rights (limiting permissions strictly to message deletion and bans) to prevent group hijacks.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 28 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-telegram-admin-audit.png" alt="Telegram Admin and Bot Hierarchy Audit (12,800+ Members)" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">ACCESS CONTROL // ADMIN ROLE CLEANUP</span>
+            <h3>Telegram Admin &amp; Bot Hierarchy Audit (12,800+ Members)</h3>
+            <p>
+              Audited active Telegram group administrators and third-party bots (Combot, Rose, Galxe Bot), mapping exact permission toggles to eliminate unnecessary admin attack surfaces.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 34 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/pay-protocol-discord-technical-support.png" alt="Pay Protocol Discord 12.2K Server and Technical Product Support" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">LIVE SERVER OPS // 12.2K DISCORD &amp; PRODUCT Q&amp;A</span>
+            <h3>Technical WaaS &amp; Merchant Support (12.2K+ Members)</h3>
+            <p>
+              Answering live community and merchant inquiries in Discord regarding smart-contract batching (81%+ lower gas), non-custodial key architecture, B2C gaming payment flows, and EVM wallet support (TronLink, MetaMask, Coinbase, WalletConnect).
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BEACON GLOBAL SECTION -->
+    <section id="beacon-global" class="project-section" data-category="beacon-global">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-kicker">// 02 &bull; WEB3 EDUCATION, METAVERSE &amp; GAMEFI</span>
+          <h2>Beacon Global <span class="role-badge">Head Moderator &amp; BD</span></h2>
+          <p class="section-subtitle">
+            Scaled and moderated a 123K+ peak ecosystem (41K+ Discord, 38K+ Telegram, 44K+ X) with 6–8 moderators across 24/7 shifts, curated daily crypto market briefings, sourced 25+ Web3 partnerships, and retained 50,000+ active members even after the project wound down in December 2023.
+          </p>
+        </div>
+        <div class="metrics-strip">
+          <div class="metric-chip"><strong>123K+ Peak</strong> (41K DC &bull; 38K TG &bull; 44K X)</div>
+          <div class="metric-chip"><strong>50K+ Retained</strong> Post-Dec 2023 Wind-Down</div>
+          <div class="metric-chip"><strong>6–8 Mods</strong> Shift Lead</div>
+        </div>
+      </div>
+
+      <div class="evidence-grid">
+        <!-- Card 13 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/beacon-global-profile-roles.png" alt="Discord Profile and Head MOD Roles" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">VERIFIED CREDENTIALS // DISCORD ROLES</span>
+            <h3>Head MOD Role &amp; Server Profile</h3>
+            <p>
+              Discord server profile showing Head MOD, MOD, Foreign Affairs Officer, OG Club, and 10+ historical Secretary of State roles on Beacon Global.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 14 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/beacon-global-staff-hierarchy.png" alt="Beacon Global Staff Hierarchy Sidebar" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">TEAM LEADERSHIP // SERVER HIERARCHY</span>
+            <h3>Moderation Hierarchy Oversight</h3>
+            <p>
+              Server member sidebar displaying top-level Head MOD placement overseeing Foreign Affairs Officers and regional moderation tiers.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 15 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/beacon-global-daily-briefings.png" alt="Daily Market Updates and Founder Feedback" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">DAILY CONTENT // LEADERSHIP SIGN-OFF</span>
+            <h3>Daily Crypto News Briefings</h3>
+            <p>
+              Curated visual market digests (BTC dominance, Astar 2.0, Binance BTC withdrawals) posted in <code>#daily-bg</code> receiving direct praise from project leadership.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 16 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/beacon-global-general-chat.png" alt="Active General Chat Engagement" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">COMMUNITY CULTURE // RETENTION</span>
+            <h3>Organic General Chat Engagement</h3>
+            <p>
+              Consistent, welcoming check-ins with active members in <code>#general-chat</code> to sustain genuine community retention beyond transactional bounty hunting.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 29 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/beacon-global-ggslayer-bd-partnership.png" alt="GGslayer Web3 Gaming Partnership Sourcing" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">BUSINESS DEVELOPMENT // ECOSYSTEM PARTNERSHIPS</span>
+            <h3>GGslayer Web3 Gaming Partnership Sourcing</h3>
+            <p>
+              Sourced and qualified Web3 gamified education platform GGslayer as a strategic ecosystem partner for Beacon Global, delivering full project links and social decks directly to leadership to initiate partnership talks.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 35 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/beacon-global-post-winddown-retention.png" alt="Beacon Global Post-Wind-Down Discord and X Retention (51.5K+ Combined)" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">LONG-TERM RETENTION // POST-DEC 2023 WIND-DOWN</span>
+            <h3>51.5K+ Retained Community Across Discord &amp; X</h3>
+            <p>
+              Live verification showing 28,828 Discord members (with structured <code>#newbie-faq</code>, regional Indian/Bangladeshi tracks, and Statbot counters) and 22,700+ X followers (<code>@0xbeaconglobal</code>) sustained long after the project wound down in December 2023.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BIRDMANCLUB SECTION -->
+    <section id="birdman-club" class="project-section" data-category="birdman-club">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-kicker">// 03 &bull; NFT COLLECTION &amp; MINT SECURITY</span>
+          <h2>BirdManClub <span class="role-badge">Community Moderator &amp; Collab Manager</span></h2>
+          <p class="section-subtitle">
+            Secured the Discord server during high-velocity NFT mint phases by deploying Pandez Guard verification gates and authored educational Web3 &amp; ERC token guides across a 27,000+ member ecosystem.
+          </p>
+        </div>
+        <div class="metrics-strip">
+          <div class="metric-chip"><strong>Pandez Guard</strong> Anti-Bot</div>
+          <div class="metric-chip"><strong>0</strong> Phishing Breaches</div>
+        </div>
+      </div>
+
+      <div class="evidence-grid">
+        <!-- Card 17 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/birdmanclub-pandez-guard.png" alt="BirdManClub Pandez Guard Verification Gate" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">ANTI-PHISHING // BOT PROTECTION</span>
+            <h3>Pandez Guard Beta Verification Setup</h3>
+            <p>
+              Implemented Pandez Guard Beta captcha verification on BirdManClub to block raid bots and protect members from scam links during peak mint windows.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 18 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/birdmanclub-crypto-course.png" alt="BirdManClub Crypto Course and ERC Standards Guide" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">COMMUNITY EDUCATION // ONBOARDING</span>
+            <h3>Web3 &amp; NFT Standards Course (<code>#crypto-course</code>)</h3>
+            <p>
+              Published structured educational lessons covering Web3 fundamentals and Ethereum NFT token standards (ERC-721, ERC-998, ERC-875, ERC-1155) inside the multi-language server.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LINKEDIN PLAYBOOKS SECTION -->
+    <section id="linkedin-playbooks" class="project-section" data-category="linkedin-playbooks">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-kicker">// 04 &bull; WEB3 COMMUNITY STRATEGY &amp; PUBLIC PLAYBOOKS</span>
+          <h2>Thought Leadership &amp; LinkedIn Frameworks</h2>
+          <p class="section-subtitle">
+            Documented operational playbooks covering wallet onboarding UX, anti-sybil quest architecture, account abstraction, and 24/7 global moderation systems.
+          </p>
+        </div>
+        <div class="metrics-strip">
+          <div class="metric-chip"><strong>40%</strong> Drop-Off Reduction</div>
+          <div class="metric-chip"><strong>Anti-Sybil</strong> Funnels</div>
+          <div class="metric-chip"><strong>24/7</strong> Shift SOPs</div>
+        </div>
+      </div>
+
+      <div class="evidence-grid">
+        <!-- Card 30 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/linkedin-wallet-onboarding-dropoff.png" alt="Cutting Wallet Setup and Bridge Drop-Off by 40%" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">LINKEDIN PLAYBOOK // WALLET UX &amp; ONBOARDING</span>
+            <h3>Cutting Wallet Setup &amp; Bridge Drop-Off by 40%</h3>
+            <p>
+              Case study breaking down how mapping low-fee Arbitrum-to-BEVM bridge routes and shipping an 8-minute video walkthrough cut user transaction drop-off by 40% during Pay Protocol's voting campaign.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 31 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/linkedin-anti-sybil-quest-funnel.png" alt="The 4-Step Anti-Sybil Quest Funnel" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">LINKEDIN PLAYBOOK // CAMPAIGN ARCHITECTURE</span>
+            <h3>The 4-Step Anti-Sybil Quest Funnel</h3>
+            <p>
+              Framework for replacing low-value social spam with verified on-chain contract calls, Gitcoin Passport / Guild.xyz humanity heuristics, and mod-audited leaderboard tiers on Zealy and QuestN.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 32 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/linkedin-account-abstraction-ux.png" alt="Eliminating Wallet Friction with Account Abstraction" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">LINKEDIN PLAYBOOK // ERC-4337 &amp; EIP-7702 UX</span>
+            <h3>Eliminating Wallet Friction with Account Abstraction</h3>
+            <p>
+              Technical breakdown of how paymasters, gas sponsorship, passkeys, and atomic transaction batching eliminate multi-step EOA user drop-off and shift community ops toward product intelligence.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+
+        <!-- Card 33 -->
+        <article class="evidence-card">
+          <div class="screenshot-frame" onclick="openLightbox(this)">
+            <img src="screenshots/linkedin-24-7-mod-security-sops.png" alt="5-Point Server Security Lockdown and 24/7 Shift SOPs" />
+            <span class="zoom-hint">Click to enlarge</span>
+          </div>
+          <div class="card-body">
+            <span class="card-kicker">LINKEDIN PLAYBOOK // MODERATION &amp; SECURITY OPS</span>
+            <h3>5-Point Server Security Lockdown &amp; 24/7 Shift SOPs</h3>
+            <p>
+              Operational blueprint detailing webhook access controls, least-privilege bot hierarchies, 60-second phishing freeze drills, and 3-tier escalation logs for 8-person global mod teams.
+            </p>
+            <span class="card-footer-link" onclick="openLightbox(this.closest('.evidence-card').querySelector('.screenshot-frame'))">Inspect screenshot &nearr;</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!--
+    GITHUB REPOSITORY FILE CHECKLIST (35 SCREENSHOTS)
+    Place all 35 screenshots inside your screenshots/ folder in the repository root using these exact filenames:
+    - pay-protocol-bevm-guide-approval.png
+    - pay-protocol-winner-audit-privacy.png
+    - pay-protocol-bevm-video-tutorial.png
+    - pay-protocol-custody-video.png
+    - pay-protocol-zealy-mod-coordination.png
+    - pay-protocol-agents-thread.png
+    - pay-protocol-admin.png
+    - pay-protocol-multisig.png
+    - pay-protocol-onboarding.png
+    - pay-protocol-questn-zealy.png
+    - pay-protocol-discord-ops.png
+    - pay-protocol-ecosystem.png
+    - pay-protocol-zealy-sprint-reward-approval.png
+    - pay-protocol-bug-bounty-medium-article.png
+    - pay-protocol-kpi-founder-commendation.png
+    - pay-protocol-agent-program-medium-guide.png
+    - pay-protocol-bevm-sprint-go-live.png
+    - pay-protocol-bevm-vote-proof-channel.png
+    - pay-protocol-simultaneous-giveaway-proposal.png
+    - pay-protocol-zealy-plagiarism-audit.png
+    - pay-protocol-bot-security-hardening-guide.png
+    - pay-protocol-telegram-admin-audit.png
+    - pay-protocol-discord-technical-support.png
+    - beacon-global-profile-roles.png
+    - beacon-global-staff-hierarchy.png
+    - beacon-global-daily-briefings.png
+    - beacon-global-general-chat.png
+    - beacon-global-ggslayer-bd-partnership.png
+    - beacon-global-post-winddown-retention.png
+    - birdmanclub-pandez-guard.png
+    - birdmanclub-crypto-course.png
+    - linkedin-wallet-onboarding-dropoff.png
+    - linkedin-anti-sybil-quest-funnel.png
+    - linkedin-account-abstraction-ux.png
+    - linkedin-24-7-mod-security-sops.png
+    -->
+
+    <!-- Bottom CTA Card -->
+    <div class="cta-card">
+      <div class="eyebrow-pill" style="margin-bottom: 1rem;">
+        <span class="pulse"></span>
+        <span>Available for Community Manager &amp; Lead Moderator Roles</span>
+      </div>
+      <h2>Let's discuss your community operations.</h2>
+      <p>
+        Reach out directly on Telegram or LinkedIn to review live server setups, SOP documentation, and additional proof-of-work logs.
+      </p>
+      <div class="cta-actions">
+        <a href="https://t.me/Am_Crypt" target="_blank" rel="noopener" class="btn-telegram">Message on Telegram (@Am_Crypt)</a>
+        <a href="index.html" class="btn-outline">Back to Main Portfolio</a>
+        <a href="https://www.linkedin.com/in/amcrypt" target="_blank" rel="noopener" class="btn-outline">LinkedIn &nearr;</a>
+      </div>
+      <div class="cta-socials">
+        <span>Telegram: @Am_Crypt</span>
+        <span>X: @am_crypt</span>
+        <span>Discord: @am_crypt</span>
+        <span>Medium: @amcrypt</span>
+        <span>YouTube: @AmCrypt_o</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Aminul Hasan (@am_crypt) &bull; Web3 Community Operations &amp; Moderation Proof of Work
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close modal">&times;</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    // Category Filter Logic
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.project-section');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        sections.forEach(section => {
+          if (filter === 'all' || section.getAttribute('data-category') === filter) {
+            section.style.display = 'block';
+          } else {
+            section.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox Logic
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(frameEl) {
+      const img = frameEl.querySelector('img');
+      const card = frameEl.closest('.evidence-card');
+      const title = card ? card.querySelector('h3').textContent : img.alt;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = title;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(e) {
+      if (e) e.stopPropagation();
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
